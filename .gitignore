@@ -1,0 +1,11 @@
+dataset/
+PlantVillage/
+instance/
+__pycache__/
+.vscode/
+node_modules/
+.next/
+__pycache__/
+*.pyc
+venv/
+.env

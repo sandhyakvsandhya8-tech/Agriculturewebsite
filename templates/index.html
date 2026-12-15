@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Plant Disease Detection</title>
+<style>
+body { font-family: Arial; text-align: center; background: #f0fff0; padding: 30px; }
+.box { background: white; padding: 30px; border-radius: 15px; max-width: 500px; margin: auto; }
+h1 { color: green; }
+button { background: green; color: white; padding: 12px 25px; border: none; border-radius: 8px; font-size: 16px; }
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🌿 AI Plant Disease Detection</h1>
+<p>Upload a leaf photo to detect disease</p>
+<form action="/predict" method="post" enctype="multipart/form-data">
+<input type="file" name="file" accept="image/*" required><br><br>
+<button type="submit">Predict Disease</button>
+</form>
+{% if result %}
+<h2>Result: {{ result }}</h2>
+{% endif %}
+</div>
+</body>
+</html>
