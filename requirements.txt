@@ -4,3 +4,11 @@ tensorflow
 numpy
 Pillow
 gunicorn
+Flask-SQLAlchemy
+Flask-Login
+Flask-WTF
+WTForms
+python-dotenv
+requests
+SQLAlchemy
+Werkzeug
