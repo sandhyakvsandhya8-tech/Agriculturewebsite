@@ -2,7 +2,7 @@ from flask import Flask, request, session, redirect, url_for
 from flask_cors import CORS
 import tf_keras as keras
 import numpy as np
-from tf_keras.preprocessing import
+from tf_keras.preprocessing import image
 import os
 from models import db, Image, Prediction, SensorReading
 
