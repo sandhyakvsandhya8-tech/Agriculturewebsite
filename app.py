@@ -1,8 +1,8 @@
 from flask import Flask, request, session, redirect, url_for
 from flask_cors import CORS
-import tensorflow as tf
+import tf_keras as keras
 import numpy as np
-from tensorflow.keras.preprocessing import image
+from tf_keras.preprocessing import
 import os
 from models import db, Image, Prediction, SensorReading
 
@@ -15,7 +15,7 @@ with app.app_context():
     db.create_all()
 
 # Load model
-model = tf.keras.models.load_model("model.keras")
+model = keras.models.load_model("model.h5",compile=False)
 with open("class_names.txt") as f:
     class_names = [line.strip() for line in f]
 
@@ -218,4 +218,4 @@ def logout():
     return redirect(url_for("home"))
 
 if __name__ == "__main__":
-    app.run(debug=True)
+ app.run(debug=True)
