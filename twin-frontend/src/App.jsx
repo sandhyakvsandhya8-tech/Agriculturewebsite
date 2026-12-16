@@ -13,7 +13,7 @@ function App() {
   useEffect(() => {
     const interval = setInterval(async () => {
       try {
-        const res = await fetch("http://localhost:5000/api/twin-status");
+        const res = await fetch("https://agriculturewebsite-qyed.onrender.com/api/twin-status");
         const data = await res.json();
         if (data.temp) { setTwinData(data); }
       } catch (err) {}
@@ -34,7 +34,7 @@ function App() {
     const formData = new FormData()
     formData.append('file', image)
     try {
-      const res = await fetch('http://localhost:5000/api/predict', { method: 'POST', body: formData })
+      const res = await fetch('https://agriculturewebsite-qyed.onrender.com/predict', { method: 'POST', body: formData })
       const data = await res.json()
       const cleanDisease = data.disease.replaceAll('__', ' ').replaceAll('_', ' ')
       const conf = Math.round(data.confidence)
@@ -53,7 +53,6 @@ function App() {
   const menuStyle = (p) => ({ background: page === p ? '#2e7d32' : 'white', color: page === p ? 'white' : '#2e7d32', padding: '10px 18px', border: '1px solid #2e7d32', borderRadius: '20px', cursor: 'pointer', fontWeight: 'bold' })
 
   const isHealthy = lastDisease.toLowerCase().includes('healthy')
-  // Get plant name from disease - e.g. "Tomato Tomato mosaic virus" -> "Tomato", "Potato Early Blight" -> "Potato"
   const plantName = lastDisease ? lastDisease.split(' ')[0] : 'Plant'
   const displayDisease = lastDisease ? lastDisease : 'No Scan Yet - Upload a leaf first'
 
@@ -125,26 +124,19 @@ function App() {
           </div>
         )}
 
-        {/* 4. ALERTS - ALL 3 ALWAYS SHOW */}
         {page === 'alerts' && (
           <div>
             <h2 style={{ background: 'white', padding: '20px', borderRadius: '15px' }}>⚠️ Alerts & Recommendations</h2>
-
-            {/* HIGH - ALWAYS SHOW */}
             <div style={{ background: '#ffebee', padding: '20px', borderRadius: '15px', marginBottom: '12px', borderLeft: '6px solid red' }}>
               <h3>🔴 HIGH - {displayDisease}</h3>
               <p><b>Confidence:</b> {lastConfidence}% | <b>Plants:</b> 3 in Plot A | <b>Health:</b> {twinData.health}%</p>
               <p><b>Treatment:</b> {isHealthy ? 'No treatment needed. Plant is healthy.' : 'Remove affected leaves. Spray recommended fungicide. Avoid watering leaves.'}</p>
             </div>
-
-            {/* MEDIUM - ALWAYS SHOW */}
             <div style={{ background: '#fff8e1', padding: '20px', borderRadius: '15px', marginBottom: '12px', borderLeft: '6px solid orange' }}>
               <h3>🟡 MEDIUM - High Humidity for {plantName}</h3>
               <p><b>Humidity:</b> {twinData.humidity}% - Fungus can spread fast on {plantName} plants.</p>
               <p><b>Advice:</b> Improve air flow for {plantName}. Water in morning only.</p>
             </div>
-
-            {/* LOW - ALWAYS SHOW */}
             <div style={{ background: '#e8f5e9', padding: '20px', borderRadius: '15px', borderLeft: '6px solid green' }}>
               <h3>🟢 LOW - {plantName} Plants {isHealthy ? 'Healthy' : 'Monitoring'}</h3>
               <p><b>Status:</b> {isHealthy ? lastDisease + ' - All healthy. Continue normal care.' : plantName + ' other plants are healthy. Only few plants affected. Continue normal care for healthy ones.'}</p>
